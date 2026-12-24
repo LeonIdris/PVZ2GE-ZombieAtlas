@@ -16,7 +16,7 @@ export default {
      }})
     }
     const p=pp.currentPlayer
-    if (!p?.name || p.name==='GE-Test' || !Array.isArray(pp.allPlayers) || !pp.allPlayers.includes(p) ||
+    if (!p || !Array.isArray(pp.allPlayers) || !pp.allPlayers.includes(p) ||
         typeof pp.savePP!=='function') return
     const mod=load('Zombies')
     const rows=mod?.zombies?.zombieRes?.ZombieFeatures
@@ -65,4 +65,3 @@ export default {
   ctx.clock.onTick(()=>{if(++frames%30===0) check(frames%600===0)})
  }
 }
-
