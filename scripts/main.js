@@ -1,18 +1,19 @@
 export function setup(ctx) {
-  const load = name => ctx.engine.getSystemModule('chunks:///_virtual/' + name + '.ts')
+  const engine = ctx.unsafe?.engine ?? ctx.engine
+  const load = name => engine.getSystemModule('chunks:///_virtual/' + name + '.ts')
   let lastPlayer, lastProps, lastSize, hooked, busy=false, warned=false
   function check(force=false) {
    if (busy) return
    busy=true
    try {
-    const pp=load('PlayerProperties')?.AllPlayerProperties
+    const pp=engine.getAllPlayerProperties?.() ?? load('PlayerProperties')?.AllPlayerProperties
     if (!pp) return
     if (hooked!==pp && ctx.unsafe?.hooks?.wrapMethod && typeof pp.getZombieKilledByID==='function') {
      hooked=pp
-     ctx.unsafe.hooks.wrapMethod({target:pp,methodName:'getZombieKilledByID',handler({args,callNext}){
+     try { ctx.unsafe.hooks.wrapMethod({target:pp,methodName:'getZombieKilledByID',handler({args,callNext}){
       check()
       return callNext(...args)
-     }})
+     }}) } catch(err) { ctx.log?.warn?.(String(err)) }
     }
     const p=pp.currentPlayer
     if (!p || !Array.isArray(pp.allPlayers) || !pp.allPlayers.includes(p) ||
@@ -55,11 +56,13 @@ export function setup(ctx) {
      }
     }
     lastPlayer=p; lastProps=props; lastSize=size
+    if(prev.length) ctx.ui?.toast?.('已补齐 '+prev.length+' 项僵尸记录')
    } catch(err) {
     if(!warned){warned=true;ctx.log?.warn?.('ZombieAtlas: '+String(err))}
    } finally {busy=false}
   }
   check()
+  ctx.events?.on?.('scene:after-launch',()=>check(true))
   let frames=0
   ctx.clock.onTick(()=>{if(++frames%30===0) check(frames%600===0)})
  }

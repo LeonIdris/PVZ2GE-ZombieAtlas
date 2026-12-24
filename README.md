@@ -6,7 +6,7 @@
 
 ## 安装
 
-1. 在 Releases 下载 **ZombieAtlas-1.1.3.zip**，不要选 GitHub 自动生成的 Source code。
+1. 在 Releases 下载 **ZombieAtlas-1.1.4.zip**，不要选 GitHub 自动生成的 Source code。
 2. 备份存档，在 GP-Next 模组管理器中导入 ZIP。已有旧版请先移除旧包。
 3. 开启 **JS Modding** 并启用「僵尸图鉴 · 自动全解锁」，重启游戏。
 4. 进入目标存档，打开僵尸图鉴。
