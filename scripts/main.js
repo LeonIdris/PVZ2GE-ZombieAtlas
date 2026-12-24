@@ -1,5 +1,4 @@
-export default {
- setup(ctx) {
+export function setup(ctx) {
   const load = name => ctx.engine.getSystemModule('chunks:///_virtual/' + name + '.ts')
   let lastPlayer, lastProps, lastSize, hooked, busy=false, warned=false
   function check(force=false) {
@@ -64,4 +63,4 @@ export default {
   let frames=0
   ctx.clock.onTick(()=>{if(++frames%30===0) check(frames%600===0)})
  }
-}
+export default {setup}
